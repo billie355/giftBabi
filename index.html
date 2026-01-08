@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(180deg, #87CEEB 0%, #98D8E8 40%, #7EC850 70%, #5AAD3C 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Sky */
+        .sky {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(180deg, #87CEEB 0%, #B0E0E6 100%);
+            z-index: 0;
+        }
+
+        /* Clouds */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: floatCloud 20s infinite ease-in-out;
+        }
+
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .cloud-1 {
+            width: 100px;
+            height: 40px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .cloud-1::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 15px;
+        }
+
+        .cloud-1::after {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            left: 40px;
+        }
+
+        .cloud-2 {
+            width: 120px;
+            height: 50px;
+            top: 15%;
+            right: 15%;
+            animation-delay: -5s;
+        }
+
+        .cloud-2::before {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            left: 20px;
+        }
+
+        .cloud-2::after {
+            width: 70px;
+            height: 70px;
+            top: -35px;
+            left: 50px;
+        }
+
+        .cloud-3 {
+            width: 80px;
+            height: 35px;
+            top: 8%;
+            left: 50%;
+            animation-delay: -10s;
+        }
+
+        .cloud-3::before {
+            width: 40px;
+            height: 40px;
+            top: -20px;
+            left: 10px;
+        }
+
+        .cloud-3::after {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 30px;
+        }
+
+        @keyframes floatCloud {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(30px); }
+        }
+
+        /* Sun */
+        .sun {
+            position: absolute;
+            top: 8%;
+            right: 10%;
+            width: 80px;
+            height: 80px;
+            background: #FFD700;
+            border-radius: 50%;
+            box-shadow: 0 0 50px #FFD700, 0 0 100px #FFA500;
+            animation: pulseSun 3s infinite ease-in-out;
+            z-index: 1;
+        }
+
+        @keyframes pulseSun {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 50px #FFD700, 0 0 100px #FFA500; }
+            50% { transform: scale(1.05); box-shadow: 0 0 70px #FFD700, 0 0 120px #FFA500; }
+        }
+
+        /* Ground */
+        .ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(180deg, #7EC850 0%, #5AAD3C 50%, #4A9030 100%);
+            z-index: 2;
+        }
+
+        /* Grass Container */
+        .grass-container {
+            position: absolute;
+            bottom: 35%;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            z-index: 3;
+            overflow: visible;
+        }
+
+        .grass {
+            position: absolute;
+            bottom: 0;
+            width: 8px;
+            background: linear-gradient(to top, #4A9030, #7EC850);
+            border-radius: 50% 50% 0 0;
+            transform-origin: bottom center;
+            animation: swayGrass 2s infinite ease-in-out;
+        }
+
+        @keyframes swayGrass {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Cat Container */
+        .cat-container {
+            position: absolute;
+            bottom: 25%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cat-container:hover {
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        /* Cat */
+        .cat {
+            position: relative;
+            width: 150px;
+            height: 180px;
+        }
+
+        /* Cat Body */
+        .cat-body {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 90px;
+            background: #FFA500;
+            border-radius: 50% 50% 45% 45%;
+        }
+
+        /* Cat Head */
+        .cat-head {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 85px;
+            background: #FFA500;
+            border-radius: 50% 50% 45% 45%;
+        }
+
+        /* Cat Ears */
+        .cat-ear {
+            position: absolute;
+            top: -15px;
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 35px solid #FFA500;
+        }
+
+        .cat-ear.left {
+            left: 5px;
+            transform: rotate(-15deg);
+        }
+
+        .cat-ear.right {
+            right: 5px;
+            transform: rotate(15deg);
+        }
+
+        .cat-ear-inner {
+            position: absolute;
+            top: -10px;
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 22px solid #FFB6C1;
+        }
+
+        .cat-ear-inner.left {
+            left: 13px;
+            transform: rotate(-15deg);
+        }
+
+        .cat-ear-inner.right {
+            right: 13px;
+            transform: rotate(15deg);
+        }
+
+        /* Cat Face */
+        .cat-eye {
+            position: absolute;
+            top: 30px;
+            width: 20px;
+            height: 25px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .cat-eye.left { left: 20px; }
+        .cat-eye.right { right: 20px; }
+
+        .cat-pupil {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 14px;
+            background: #333;
+            border-radius: 50%;
+            animation: blink 4s infinite;
+        }
+
+        .cat-pupil::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        @keyframes blink {
+            0%, 45%, 55%, 100% { transform: translateX(-50%) scaleY(1); }
+            50% { transform: translateX(-50%) scaleY(0.1); }
+        }
+
+        .cat-nose {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 10px;
+            background: #FF69B4;
+            border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+        }
+
+        .cat-mouth {
+            position: absolute;
+            top: 58px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 15px;
+        }
+
+        .cat-mouth::before, .cat-mouth::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 15px;
+            height: 12px;
+            border: 3px solid #333;
+            border-top: none;
+            border-radius: 0 0 50% 50%;
+            background: transparent;
+        }
+
+        .cat-mouth::before { left: 0; }
+        .cat-mouth::after { right: 0; }
+
+        /* Cat Whiskers */
+        .whisker {
+            position: absolute;
+            top: 52px;
+            width: 30px;
+            height: 2px;
+            background: #333;
+        }
+
+        .whisker.left-1 { left: -20px; transform: rotate(-10deg); }
+        .whisker.left-2 { left: -22px; top: 58px; transform: rotate(0deg); }
+        .whisker.left-3 { left: -20px; top: 64px; transform: rotate(10deg); }
+        .whisker.right-1 { right: -20px; transform: rotate(10deg); }
+        .whisker.right-2 { right: -22px; top: 58px; transform: rotate(0deg); }
+        .whisker.right-3 { right: -20px; top: 64px; transform: rotate(-10deg); }
+
+        /* Cat Arms */
+        .cat-arm {
+            position: absolute;
+            bottom: 50px;
+            width: 25px;
+            height: 50px;
+            background: #FFA500;
+            border-radius: 15px;
+        }
+
+        .cat-arm.left {
+            left: -5px;
+            transform: rotate(30deg);
+        }
+
+        .cat-arm.right {
+            right: -5px;
+            transform: rotate(-30deg);
+        }
+
+        /* Cat Paws holding gift */
+        .cat-paws {
+            position: absolute;
+            bottom: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 60px;
+        }
+
+        .paw {
+            width: 25px;
+            height: 20px;
+            background: #FFA500;
+            border-radius: 50%;
+        }
+
+        /* Cat Tail */
+        .cat-tail {
+            position: absolute;
+            bottom: 20px;
+            right: -30px;
+            width: 15px;
+            height: 60px;
+            background: #FFA500;
+            border-radius: 10px;
+            transform-origin: bottom center;
+            animation: wagTail 1s infinite ease-in-out;
+        }
+
+        @keyframes wagTail {
+            0%, 100% { transform: rotate(-20deg); }
+            50% { transform: rotate(20deg); }
+        }
+
+        /* Gift Box */
+        .gift-container {
+            position: absolute;
+            bottom: 95px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+        }
+
+        .gift {
+            position: relative;
+            width: 70px;
+            height: 60px;
+            background: linear-gradient(135deg, #FF69B4, #FF1493);
+            border-radius: 5px;
+            animation: floatGift 2s infinite ease-in-out;
+        }
+
+        @keyframes floatGift {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .gift::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 15px;
+            background: #FFD700;
+        }
+
+        .gift::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 100%;
+            background: #FFD700;
+        }
+
+        .gift-bow {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 25px;
+        }
+
+        .gift-bow::before, .gift-bow::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 20px;
+            background: #FFD700;
+            border-radius: 50% 50% 0 50%;
+        }
+
+        .gift-bow::before {
+            left: 0;
+            transform: rotate(-30deg);
+        }
+
+        .gift-bow::after {
+            right: 0;
+            transform: rotate(30deg) scaleX(-1);
+        }
+
+        .gift-bow-center {
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 15px;
+            background: #FFD700;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        /* Text */
+        .for-you-text {
+            position: absolute;
+            bottom: 170px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: #FF1493;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: bounceText 1s infinite ease-in-out;
+            z-index: 15;
+            white-space: nowrap;
+        }
+
+        @keyframes bounceText {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .tap-text {
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1rem;
+            color: #666;
+            animation: pulse 1.5s infinite;
+            z-index: 15;
+            white-space: nowrap;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Explosion Container */
+        .explosion-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Flower */
+        .flower {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .flower-center {
+            width: 15px;
+            height: 15px;
+            background: #FFD700;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .petal {
+            position: absolute;
+            width: 12px;
+            height: 20px;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+        }
+
+        /* Growing flowers */
+        .growing-flower {
+            position: absolute;
+            bottom: 0;
+            transform-origin: bottom center;
+            animation: growFlower 1s forwards ease-out;
+        }
+
+        .flower-stem {
+            width: 4px;
+            background: #228B22;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .flower-head {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        @keyframes growFlower {
+            0% { transform: scaleY(0); opacity: 0; }
+            100% { transform: scaleY(1); opacity: 1; }
+        }
+
+        @keyframes fallFlower {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(calc(100vh - 100px)) rotate(720deg);
+                opacity: 1;
+            }
+        }
+
+        /* Hearts */
+        .heart {
+            position: absolute;
+            animation: floatHeart 3s forwards ease-out;
+            opacity: 0;
+            font-size: 2rem;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            20% { opacity: 1; transform: scale(1); }
+            100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+        }
+
+        /* Hidden state */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Final message */
+        .final-message {
+            position: fixed;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5rem;
+            color: #FF1493;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            z-index: 200;
+            opacity: 0;
+            animation: fadeInMessage 1s forwards;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        @keyframes fadeInMessage {
+            0% { opacity: 0; transform: translateX(-50%) scale(0.5); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1); }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #FFD700;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: sparkleAnim 0.5s forwards;
+        }
+
+        @keyframes sparkleAnim {
+            0% { transform: scale(0) rotate(0deg); opacity: 1; }
+            50% { transform: scale(1.5) rotate(180deg); opacity: 1; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cat-container {
+                transform: translateX(-50%) scale(0.8);
+            }
+            
+            .cat-container:hover {
+                transform: translateX(-50%) scale(0.85);
+            }
+            
+            .for-you-text {
+                font-size: 1.5rem;
+                bottom: 160px;
+            }
+            
+            .tap-text {
+                font-size: 0.9rem;
+            }
+            
+            .final-message {
+                font-size: 1.8rem;
+                padding: 0 20px;
+            }
+            
+            .sun {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .cloud-1, .cloud-2, .cloud-3 {
+                transform: scale(0.7);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cat-container {
+                transform: translateX(-50%) scale(0.65);
+            }
+            
+            .cat-container:hover {
+                transform: translateX(-50%) scale(0.7);
+            }
+            
+            .for-you-text {
+                font-size: 1.2rem;
+                bottom: 145px;
+            }
+            
+            .tap-text {
+                font-size: 0.8rem;
+            }
+            
+            .final-message {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sky -->
+    <div class="sky"></div>
+    
+    <!-- Sun -->
+    <div class="sun"></div>
+    
+    <!-- Clouds -->
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    
+    <!-- Ground -->
+    <div class="ground"></div>
+    
+    <!-- Grass -->
+    <div class="grass-container" id="grassContainer"></div>
+    
+    <!-- Cat with Gift -->
+    <div class="cat-container" id="catContainer" onclick="explodeGift()">
+        <!-- For You Text -->
+        <div class="for-you-text">For You 💕</div>
+        
+        <!-- Cat -->
+        <div class="cat">
+            <!-- Cat Head -->
+            <div class="cat-head">
+                <!-- Ears -->
+                <div class="cat-ear left"></div>
+                <div class="cat-ear right"></div>
+                <div class="cat-ear-inner left"></div>
+                <div class="cat-ear-inner right"></div>
+                
+                <!-- Eyes -->
+                <div class="cat-eye left">
+                    <div class="cat-pupil"></div>
+                </div>
+                <div class="cat-eye right">
+                    <div class="cat-pupil"></div>
+                </div>
+                
+                <!-- Nose -->
+                <div class="cat-nose"></div>
+                
+                <!-- Mouth -->
+                <div class="cat-mouth"></div>
+                
+                <!-- Whiskers -->
+                <div class="whisker left-1"></div>
+                <div class="whisker left-2"></div>
+                <div class="whisker left-3"></div>
+                <div class="whisker right-1"></div>
+                <div class="whisker right-2"></div>
+                <div class="whisker right-3"></div>
+            </div>
+            
+            <!-- Cat Body -->
+            <div class="cat-body">
+                <div class="cat-arm left"></div>
+                <div class="cat-arm right"></div>
+                <div class="cat-tail"></div>
+            </div>
+            
+            <!-- Cat Paws -->
+            <div class="cat-paws">
+                <div class="paw"></div>
+                <div class="paw"></div>
+            </div>
+            
+            <!-- Gift -->
+            <div class="gift-container" id="giftContainer">
+                <div class="gift">
+                    <div class="gift-bow">
+                        <div class="gift-bow-center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tap instruction -->
+    <div class="tap-text" id="tapText">✨ Tap the gift! ✨</div>
+    
+    <!-- Explosion Container -->
+    <div class="explosion-container" id="explosionContainer"></div>
+    
+    <!-- Growing Flowers Container -->
+    <div id="growingFlowersContainer"></div>
+
+    <script>
+        // Generate grass
+        function generateGrass() {
+            const container = document.getElementById('grassContainer');
+            const width = window.innerWidth;
+            const grassCount = Math.floor(width / 15);
+            
+            container.innerHTML = '';
+            
+            for (let i = 0; i < grassCount; i++) {
+                const grass = document.createElement('div');
+                grass.className = 'grass';
+                grass.style.left = `${(i / grassCount) * 100}%`;
+                grass.style.height = `${40 + Math.random() * 40}px`;
+                grass.style.animationDelay = `${Math.random() * 2}s`;
+                grass.style.animationDuration = `${1.5 + Math.random() * 1}s`;
+                container.appendChild(grass);
+            }
+        }
+        
+        // Flower colors
+        const flowerColors = [
+            '#FF69B4', '#FF1493', '#FFB6C1', '#FFC0CB', '#FF6347',
+            '#FF4500', '#FFD700', '#FFA500', '#FF8C00', '#9370DB',
+            '#8A2BE2', '#DA70D6', '#EE82EE', '#FF00FF', '#BA55D3'
+        ];
+        
+        // Create a flower element
+        function createFlower(x, y, size = 1) {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.style.left = `${x}px`;
+            flower.style.top = `${y}px`;
+            flower.style.transform = `scale(${size})`;
+            
+            const centerColor = flowerColors[Math.floor(Math.random() * flowerColors.length)];
+            const petalColor = flowerColors[Math.floor(Math.random() * flowerColors.length)];
+            
+            const center = document.createElement('div');
+            center.className = 'flower-center';
+            center.style.background = '#FFD700';
+            
+            // Create petals
+            for (let i = 0; i < 6; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.background = petalColor;
+                petal.style.transform = `translate(-50%, -50%) rotate(${i * 60}deg) translateY(-12px)`;
+                center.appendChild(petal);
+            }
+            
+            flower.appendChild(center);
+            return flower;
+        }
+        
+        // Create sparkle
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = `${x}px`;
+            sparkle.style.top = `${y}px`;
+            document.getElementById('explosionContainer').appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 500);
+        }
+        
+        // Create heart
+        function createHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💕';
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            heart.style.animationDelay = `${Math.random() * 0.5}s`;
+            document.getElementById('explosionContainer').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 3000);
+        }
+        
+        // Create growing flower on ground
+        function createGrowingFlower(x, delay) {
+            const container = document.getElementById('growingFlowersContainer');
+            const flower = document.createElement('div');
+            flower.className = 'growing-flower';
+            flower.style.left = `${x}px`;
+            flower.style.animationDelay = `${delay}s`;
+            
+            const stemHeight = 30 + Math.random() * 40;
+            const stem = document.createElement('div');
+            stem.className = 'flower-stem';
+            stem.style.height = `${stemHeight}px`;
+            
+            const head = document.createElement('div');
+            head.className = 'flower-head';
+            head.style.top = `-${stemHeight}px`;
+            
+            const petalColor = flowerColors[Math.floor(Math.random() * flowerColors.length)];
+            
+            // Flower head
+            const flowerHead = document.createElement('div');
+            flowerHead.style.position = 'relative';
+            flowerHead.style.width = '30px';
+            flowerHead.style.height = '30px';
+            
+            const center = document.createElement('div');
+            center.style.position = 'absolute';
+            center.style.width = '12px';
+            center.style.height = '12px';
+            center.style.background = '#FFD700';
+            center.style.borderRadius = '50%';
+            center.style.top = '50%';
+            center.style.left = '50%';
+            center.style.transform = 'translate(-50%, -50%)';
+            center.style.zIndex = '2';
+            
+            flowerHead.appendChild(center);
+            
+            for (let i = 0; i < 6; i++) {
+                const petal = document.createElement('div');
+                petal.style.position = 'absolute';
+                petal.style.width = '10px';
+                petal.style.height = '16px';
+                petal.style.background = petalColor;
+                petal.style.borderRadius = '50%';
+                petal.style.top = '50%';
+                petal.style.left = '50%';
+                petal.style.transformOrigin = 'center center';
+                petal.style.transform = `translate(-50%, -50%) rotate(${i * 60}deg) translateY(-10px)`;
+                flowerHead.appendChild(petal);
+            }
+            
+            head.appendChild(flowerHead);
+            flower.appendChild(stem);
+            flower.appendChild(head);
+            
+            // Position at bottom of screen
+            flower.style.bottom = '0';
+            flower.style.position = 'fixed';
+            flower.style.zIndex = '50';
+            
+            container.appendChild(flower);
+        }
+        
+        let exploded = false;
+        
+        function explodeGift() {
+            if (exploded) return;
+            exploded = true;
+            
+            const gift = document.getElementById('giftContainer');
+            const catContainer = document.getElementById('catContainer');
+            const tapText = document.getElementById('tapText');
+            const explosionContainer = document.getElementById('explosionContainer');
+            
+            // Get gift position
+            const giftRect = gift.getBoundingClientRect();
+            const centerX = giftRect.left + giftRect.width / 2;
+            const centerY = giftRect.top + giftRect.height / 2;
+            
+            // Hide gift and tap text
+            gift.style.transition = 'transform 0.3s, opacity 0.3s';
+            gift.style.transform = 'scale(1.5)';
+            gift.style.opacity = '0';
+            tapText.classList.add('hidden');
+            
+            // Create sparkles
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 100;
+                    createSparkle(
+                        centerX + Math.cos(angle) * distance,
+                        centerY + Math.sin(angle) * distance
+                    );
+                }, i * 30);
+            }
+            
+            // Create hearts
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    createHeart(
+                        centerX - 50 + Math.random() * 100,
+                        centerY - 50 + Math.random() * 50
+                    );
+                }, 200 + i * 100);
+            }
+            
+            // Create falling flowers
+            setTimeout(() => {
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const flower = createFlower(0, 0, 0.8 + Math.random() * 0.5);
+                        
+                        const startX = centerX - 100 + Math.random() * 200;
+                        const startY = centerY - 50 + Math.random() * 50;
+                        
+                        flower.style.left = `${startX}px`;
+                        flower.style.top = `${startY}px`;
+                        
+                        // Random trajectory
+                        const endX = Math.random() * window.innerWidth;
+                        const endY = window.innerHeight - 50 - Math.random() * 100;
+                        const duration = 2 + Math.random() * 2;
+                        
+                        flower.style.transition = `all ${duration}s cubic-bezier(0.25, 0.46, 0.45, 0.94)`;
+                        
+                        explosionContainer.appendChild(flower);
+                        
+                        // Animate after append
+                        requestAnimationFrame(() => {
+                            requestAnimationFrame(() => {
+                                flower.style.left = `${endX}px`;
+                                flower.style.top = `${endY}px`;
+                                flower.style.transform = `scale(${0.5 + Math.random() * 0.5}) rotate(${Math.random() * 720}deg)`;
+                            });
+                        });
+                        
+                    }, i * 50);
+                }
+            }, 300);
+            
+            // Grow flowers from ground
+            setTimeout(() => {
+                const flowerCount = Math.floor(window.innerWidth / 40);
+                for (let i = 0; i < flowerCount; i++) {
+                    const x = (i / flowerCount) * window.innerWidth + Math.random() * 20;
+                    createGrowingFlower(x, i * 0.1);
+                }
+            }, 2000);
+            
+            // Show final message
+            setTimeout(() => {
+                const message = document.createElement('div');
+                message.className = 'final-message';
+                message.innerHTML = 'I Love You! 💖✨';
+                document.body.appendChild(message);
+                
+                // Continue floating hearts
+                setInterval(() => {
+                    createHeart(
+                        Math.random() * window.innerWidth,
+                        window.innerHeight - 100
+                    );
+                }, 500);
+            }, 2500);
+            
+            // Hide for you text
+            const forYouText = document.querySelector('.for-you-text');
+            forYouText.style.transition = 'opacity 0.5s';
+            forYouText.style.opacity = '0';
+        }
+        
+        // Initialize
+        window.addEventListener('load', generateGrass);
+        window.addEventListener('resize', generateGrass);
+    </script>
+</body>
+</html>
